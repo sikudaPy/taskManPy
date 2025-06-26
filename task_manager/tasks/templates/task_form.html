@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Форма задачи</title>
+</head>
+<body>
+    <h1>{% if task %}Редактировать{% else %}Добавить{% endif %} задачу</h1>
+    <form method="post">
+        {% csrf_token %}
+        <label>Название:</label>
+        <input type="text" name="title" value="{{ task.title|default:'' }}"><br>
+        <label>Описание:</label>
+        <textarea name="description">{{ task.description|default:'' }}</textarea><br>
+        {% if task %}
+        <label>Выполнено:</label>
+        <input type="checkbox" name="completed" {% if task.completed %}checked{% endif %}><br>
+        {% endif %}
+        <button type="submit">Сохранить</button>
+    </form>
+</body>
+</html>

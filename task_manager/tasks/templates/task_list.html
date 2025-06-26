@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Список задач</title>
+</head>
+<body>
+    <h1>Список актуальных задач</h1>
+    <a href="{% url 'task_create' %}">Добавить задачу</a>
+    <ul>
+        {% for task in tasks_active %}
+        <li>
+            {{ task.title }} - {{ task.created_at }}
+            <a href="{% url 'task_update' task.pk %}">Редактировать</a>
+            <a href="{% url 'task_delete' task.pk %}">Удалить</a>
+        </li>
+        {% endfor %}
+    </ul>
+    <h1>Список выполненных</h1>
+     <ul>
+        {% for task in tasks_done %}
+        <li>
+            {{ task.title }} - {{ task.created_at }}
+            <a href="{% url 'task_update' task.pk %}">Редактировать</a>
+            <a href="{% url 'task_delete' task.pk %}">Удалить</a>
+        </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
